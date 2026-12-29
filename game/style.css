@@ -1,0 +1,35 @@
+/* Button & Broom stage: the rink canvas fills the window, letterboxed. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0b1620;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 600px at 50% 38%, rgba(70, 130, 170, 0.28), transparent 65%),
+    linear-gradient(180deg, #12222f, #0b1620);
+}
+
+#rink {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  cursor: crosshair;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+#fallback {
+  position: absolute;
+  color: #9fc3d9;
+  font-size: 15px;
+  z-index: -1;
+}
